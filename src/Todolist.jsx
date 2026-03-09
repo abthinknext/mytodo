@@ -4,7 +4,7 @@ import todos from './data'
 
 const Todolist = () => {
 
-    const[tododata,setTododata]  = useState(JSON.parse(localStorage.getItem("tododata")))
+    const[tododata,setTododata]  = useState(JSON.parse(localStorage.getItem("tododata"))||[])
 
 
     const[inputvalue,setInputvalue] = useState("")
@@ -16,7 +16,7 @@ const Todolist = () => {
         let l = tododata.length;
 
         let obj  = {
-            id:tododata[l-1].id+1,
+            id:l?tododata[l-1].id+1 :0,
             title:inputvalue,
             iscompleted:false
         }
